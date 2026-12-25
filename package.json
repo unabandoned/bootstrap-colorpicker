@@ -46,7 +46,7 @@
     "jquery": "4.1.0",
     "jquery3": "npm:jquery@4.1.0",
     "jsdom": "31.3.0",
-    "sass": "2.2.0"
+    "sass": "2.3.0"
   },
   "publishConfig": {
     "access": "public",
