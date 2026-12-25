@@ -1,7 +1,7 @@
 /**
  * Color manipulation class, specific for Bootstrap Colorpicker
  */
-import QixColor from 'color';
+import QixColor from '@unabandoned/color';
 
 /**
  * HSVA color data class, containing the hue, saturation, value and alpha

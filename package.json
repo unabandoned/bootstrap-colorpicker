@@ -41,7 +41,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
-    "color": "5.0.3",
+    "@unabandoned/color": "5.1.0",
     "esbuild": "0.28.2",
     "jquery": "4.1.0",
     "jquery3": "npm:jquery@4.1.0",
