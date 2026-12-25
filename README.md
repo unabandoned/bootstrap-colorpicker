@@ -8,7 +8,8 @@
 > which was archived after 3.4.0 and whose `bootstrap-colorpicker` npm package is deprecated.
 > It is published as `@unabandoned/bootstrap-colorpicker` by the
 > [unabandoned](https://github.com/unabandoned) organization. The plugin API, the options and the
-> `dist/` file paths are unchanged from 3.4.0.
+> paths of the unminified `dist/` files are unchanged from 3.4.0; the minified copies, source maps
+> and sources are not published.
 
 ## Install
 

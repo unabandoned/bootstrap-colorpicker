@@ -2,7 +2,7 @@
 
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { dist, jqueries, loadGlobal, loadCommonJS } = require('./helpers');
+const { jqueries, loadGlobal, loadCommonJS } = require('./helpers');
 
 // Exactly how CyberChef's "Parse colour code" operation drives the plugin.
 function cyberChefPicker(window, color) {
@@ -41,13 +41,6 @@ for (const [label, jquery] of Object.entries(jqueries)) {
       const { window, requested } = loadCommonJS(jquery);
       assert.deepEqual(requested, ['jquery']);
       assert.equal(typeof window.jQuery.fn.colorpicker, 'function');
-    });
-
-    it('the minified bundle behaves the same', () => {
-      const window = loadGlobal(jquery, dist('bootstrap-colorpicker.min.js'));
-      const { $el, cp } = cyberChefPicker(window, 'rgba(83, 103, 206, 0.5)');
-      assert.equal(cp.getValue(), 'rgba(83, 103, 206, 0.5)');
-      assert.equal($el.find('.colorpicker-alpha').length, 1);
     });
 
     describe('inline rgba picker with alpha (CyberChef "Parse colour code")', () => {
