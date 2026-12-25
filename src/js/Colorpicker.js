@@ -122,16 +122,16 @@ class Colorpicker {
      * The element where the
      * @type {*|jQuery}
      */
-    this.container = (
+    const container = (
       this.options.container === true ||
       (this.options.container !== true && this.options.inline === true)
     ) ? this.element : this.options.container;
 
-    if (typeof this.container === 'string') {
+    if (typeof container === 'string') {
       // Only ever a CSS selector: $(string) would also build elements from HTML
-      this.container = $(document).find(this.container);
+      this.container = $(document).find(container);
     } else {
-      this.container = (this.container !== false) ? $(this.container) : false;
+      this.container = (container !== false) ? $(container) : false;
     }
 
     /**
