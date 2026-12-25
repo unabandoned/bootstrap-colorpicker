@@ -174,3 +174,27 @@ describe('behaviour kept from the color 3.x library bundled up to 3.4.0', () => 
     assert.equal(new ColorItem('#000000').isDark(), true);
   });
 });
+
+describe('container option', () => {
+  const window = loadGlobal(jqueries['jquery 3']);
+  const $ = window.jQuery;
+
+  it('accepts a CSS selector', () => {
+    $('body').html('<div id="target"></div><div id="picker"></div>');
+    $('#picker').colorpicker({ container: '#target' });
+    assert.equal($('#target .colorpicker').length, 1);
+  });
+
+  it('does not build elements from an HTML string', () => {
+    $('body').html('<div id="picker"></div>');
+    window.built = 0;
+    window.document.createElement = new Proxy(window.document.createElement, {
+      apply(target, self, args) {
+        if (args[0] === 'x-injected') window.built++;
+        return Reflect.apply(target, self, args);
+      }
+    });
+    assert.throws(() => $('#picker').colorpicker({ container: '<x-injected></x-injected>' }), /unrecognized expression/);
+    assert.equal(window.built, 0);
+  });
+});
