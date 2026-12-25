@@ -2,11 +2,9 @@
 //
 // Replaces upstream's gulp 3 + webpack 4 + babel 6 pipeline with esbuild and
 // sass. The output keeps upstream's shape: a UMD bundle (jquery external,
-// the `color` library inlined) plus a minified copy, and the stylesheet
-// compiled from SCSS plus a minified copy, all with source maps.
+// the `color` library inlined) and the stylesheet compiled from SCSS. Consumers
+// bundle and minify it themselves, so no minified copies or source maps ship.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
 import * as esbuild from 'esbuild';
 import * as sass from 'sass';
 
@@ -49,55 +47,28 @@ rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/js', { recursive: true });
 mkdirSync('dist/css', { recursive: true });
 
-for (const minify of [false, true]) {
-  await esbuild.build({
-    entryPoints: ['src/js/plugin.js'],
-    outfile: `dist/js/bootstrap-colorpicker${minify ? '.min' : ''}.js`,
-    bundle: true,
-    format: 'cjs',
-    platform: 'browser',
-    target: jsTarget,
-    // upstream resolved `import ... from 'extensions'` / 'Extension' against src/js
-    nodePaths: ['src/js'],
-    external: ['jquery'],
-    banner: { js: umdHead },
-    footer: { js: umdFoot },
-    legalComments: 'inline',
-    minify,
-    sourcemap: true,
-    logLevel: 'warning'
-  });
-}
+await esbuild.build({
+  entryPoints: ['src/js/plugin.js'],
+  outfile: 'dist/js/bootstrap-colorpicker.js',
+  bundle: true,
+  format: 'cjs',
+  platform: 'browser',
+  target: jsTarget,
+  // upstream resolved `import ... from 'extensions'` / 'Extension' against src/js
+  nodePaths: ['src/js'],
+  external: ['jquery'],
+  banner: { js: umdHead },
+  footer: { js: umdFoot },
+  legalComments: 'inline',
+  logLevel: 'warning'
+});
 
-// SCSS -> CSS with sass, then through esbuild for vendor prefixes and
-// minification. The intermediate file carries sass's map inline so esbuild
-// chains it, and the shipped maps point at src/sass/colorpicker.scss.
-const scratch = join(tmpdir(), `bootstrap-colorpicker-${process.pid}`);
-mkdirSync(scratch, { recursive: true });
-try {
-  const compiled = sass.compile('src/sass/colorpicker.scss', {
-    style: 'expanded',
-    sourceMap: true,
-    sourceMapIncludeSources: true
-  });
-  const map = Buffer.from(JSON.stringify(compiled.sourceMap)).toString('base64');
-  const intermediate = join(scratch, 'bootstrap-colorpicker.css');
-  writeFileSync(intermediate,
-    `${compiled.css}\n/*# sourceMappingURL=data:application/json;base64,${map} */\n`);
-
-  for (const minify of [false, true]) {
-    await esbuild.build({
-      entryPoints: [intermediate],
-      outfile: `dist/css/bootstrap-colorpicker${minify ? '.min' : ''}.css`,
-      bundle: false,
-      loader: { '.css': 'css' },
-      target: cssTarget,
-      banner: { css: banner },
-      minify,
-      sourcemap: true,
-      logLevel: 'warning'
-    });
-  }
-} finally {
-  rmSync(scratch, { recursive: true, force: true });
-}
+// SCSS -> CSS with sass, then through esbuild for vendor prefixes.
+const { css } = sass.compile('src/sass/colorpicker.scss', { style: 'expanded' });
+const { code } = await esbuild.transform(`${css}\n`, {
+  loader: 'css',
+  target: cssTarget,
+  banner,
+  logLevel: 'warning'
+});
+writeFileSync('dist/css/bootstrap-colorpicker.css', code);

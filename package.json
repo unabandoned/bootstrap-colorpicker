@@ -19,9 +19,7 @@
   "author": "Javi Aguilar",
   "license": "MIT",
   "files": [
-    "dist/",
-    "src/js/",
-    "src/sass/"
+    "dist/"
   ],
   "scripts": {
     "build": "node build.mjs",
