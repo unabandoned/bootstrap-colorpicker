@@ -127,7 +127,12 @@ class Colorpicker {
       (this.options.container !== true && this.options.inline === true)
     ) ? this.element : this.options.container;
 
-    this.container = (this.container !== false) ? $(this.container) : false;
+    if (typeof this.container === 'string') {
+      // Only ever a CSS selector: $(string) would also build elements from HTML
+      this.container = $(document).find(this.container);
+    } else {
+      this.container = (this.container !== false) ? $(this.container) : false;
+    }
 
     /**
      * @type {InputHandler}
