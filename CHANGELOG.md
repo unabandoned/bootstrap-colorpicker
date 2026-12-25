@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.0.1](https://github.com/unabandoned/bootstrap-colorpicker/compare/bootstrap-colorpicker-v4.0.0...bootstrap-colorpicker-v4.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* treat the container option as a selector only ([#35](https://github.com/unabandoned/bootstrap-colorpicker/issues/35)) ([524b549](https://github.com/unabandoned/bootstrap-colorpicker/commit/524b54977836914d9298f5967565d490d31d85a5))
+
+
+### Dependencies & maintenance
+
+* **deps:** use @unabandoned/color ([#36](https://github.com/unabandoned/bootstrap-colorpicker/issues/36)) ([14221aa](https://github.com/unabandoned/bootstrap-colorpicker/commit/14221aa6c19425c659771d53771d60e7d240f364))
+
 ## [4.0.0](https://github.com/unabandoned/bootstrap-colorpicker/compare/bootstrap-colorpicker-v3.5.0...bootstrap-colorpicker-v4.0.0) (2026-11-08)
 
 
