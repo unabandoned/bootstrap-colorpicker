@@ -52,5 +52,9 @@
   },
   "engines": {
     "node": ">=22.12"
+  },
+  "overrides": {
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "color-string": "npm:@unabandoned/color-string@^2.3.0"
   }
 }
