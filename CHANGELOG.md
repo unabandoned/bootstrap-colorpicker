@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.0.1](https://github.com/unabandoned/bootstrap-colorpicker/compare/bootstrap-colorpicker-v5.0.0...bootstrap-colorpicker-v5.0.1) (2026-12-31)
+
+
+### Dependencies & maintenance
+
+* **deps:** update dependency @unabandoned/color to v5.1.1 ([#52](https://github.com/unabandoned/bootstrap-colorpicker/issues/52)) ([f7d8908](https://github.com/unabandoned/bootstrap-colorpicker/commit/f7d89088f4b879a9bbfbdb992c9b16cca1f822bd))
+* **deps:** update dependency @unabandoned/color to v5.2.0 ([#58](https://github.com/unabandoned/bootstrap-colorpicker/issues/58)) ([47df09f](https://github.com/unabandoned/bootstrap-colorpicker/commit/47df09fb67d20521c234a7c2725d4e1ee7b21103))
+
 ## [5.0.0](https://github.com/unabandoned/bootstrap-colorpicker/compare/bootstrap-colorpicker-v4.0.1...bootstrap-colorpicker-v5.0.0) (2026-12-25)
 
 
